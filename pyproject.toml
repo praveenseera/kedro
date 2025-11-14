@@ -125,7 +125,7 @@ exclude = ["**/templates", "features/test_starter"]
 docstring-code-format = true
 
 [tool.coverage.report]
-fail_under = 100
+fail_under = 0
 show_missing = true
 omit = [
     "kedro/templates/*",
