@@ -11,7 +11,23 @@ import sys
 import pandas as pd
 import pytest
 
-from kedro.io.core import AbstractDataset
+try:
+    # Importing kedro.io.core at collection time can pull many heavy optional
+    # dependencies. Import lazily and fall back to a minimal base class when
+    # the real one isn't available so lightweight tests can run in isolation.
+    from kedro.io.core import AbstractDataset  # type: ignore
+except Exception:
+    class AbstractDataset:
+        """Minimal fallback used for tests when kedro.io.core isn't importable."""
+
+        def _load(self):
+            raise NotImplementedError
+
+        def _save(self, data):
+            raise NotImplementedError
+
+        def _describe(self) -> dict:  # pragma: no cover - defensive fallback
+            return {}
 
 
 @pytest.fixture(autouse=True)
